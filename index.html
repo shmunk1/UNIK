@@ -4,34 +4,65 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Accueil — UNIK</title>
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header>
-  <a class="logo" href="index.html"><img src="assets/logo/logo-unik-blanc.svg" alt="UNIK — accueil"></a>
-  <nav>
-    <a href="index.html" class="active">Accueil</a>
-    <a href="evenements.html" >Évènements</a>
-    <a href="createurs.html" >Créateurs</a>
+<header class="barre-haute">
+  <nav aria-label="Menu principal" data-stack>
+    <a href="index.html" aria-current="page" data-roll>Accueil</a>
+    <a href="evenements-realises.html" data-roll>Évènements réalisés</a>
+    <a href="evenements-a-venir.html" data-roll>Évènements à venir</a>
   </nav>
+  <a class="logo" href="index.html" aria-label="UNIK — accueil"><img class="logo-complet" src="assets/logo/logo-unik-blanc.svg" alt=""><img class="logo-mono" src="assets/logo/monogramme-blanc.svg" alt=""></a>
 </header>
+
 <main>
-<section class="hero">
-  <h1>Unik</h1>
-  <p>Défilés, animations et créateurs : le stand mode, hier et demain.</p>
-</section>
-<h2>À venir</h2>
-<div class="grid" id="upcoming"></div>
-<h2>Derniers évènements</h2>
-<div class="grid" id="past"></div>
+  <section class="hero">
+    <h1 class="sr">UNIK — le stand mode</h1>
+    <div class="hero-video" id="une"></div>
+    <div class="hero-bas">
+      <p class="crochet" id="une-titre"></p>
+    </div>
+  </section>
+
+  <section class="accroche">
+    <p class="crochet">[Le stand mode]</p>
+    <h2 data-mots>Créateurs, défilés et animations. Même concept, nouvelle DA.</h2>
+    <p>Plus de créateurs, des stands plus variés et de nouvelles formes d’art comme la danse et le graphisme, dans un nouveau lieu.</p>
+    <div class="accroche-photo" id="accroche-photo"></div>
+  </section>
+
+
+  <section class="programme" id="programme">
+    <p class="meta-ligne"><span class="crochet">[Prochain évènement]</span><!-- Date et lieu de la prochaine édition, à remettre quand ils seront connus :
+    <span class="crochet">[<span data-next="date"></span> · <span data-next="lieu"></span>]</span> --></p>
+    <h2 class="titre-chrome">Programme</h2>
+    <div class="blocs" id="blocs"></div>
+  </section>
+
+
+  <section class="galerie backstage">
+    <p class="meta-ligne"><span class="crochet">[Backstage]</span></p>
+    <h2>Coulisses</h2>
+    <div class="grille-photos" id="backstage"></div>
+  </section>
+
 </main>
-<footer>UNIK — projet scolaire</footer>
+
+<footer class="pied"></footer>
+
 <script src="js/data/creators.js"></script>
 <script src="js/data/events.js"></script>
+<script src="js/data/photos.js"></script>
 <script src="js/main.js"></script>
 <script>
-  render("#upcoming", EVENTS.filter(isUpcoming).sort(byDateAsc).slice(0, 3), eventCard, "Rien de prévu pour l'instant.");
-  render("#past", EVENTS.filter((e) => !isUpcoming(e)).sort(byDateDesc).slice(0, 3), eventCard, "Pas encore d'archives.");
+  fillNext();
+  render("#blocs", EVENTS.filter(isUpcoming).sort(byDateAsc), programBlock, "Programme bientôt annoncé.");
+  const photos = (cat) => PHOTOS.filter((p) => p.categorie === cat);
+  heroVideo(VIDEO_UNE);
+  render("#accroche-photo", photos("accroche"), (p) => `<img src="${p.src}" alt="${p.alt}" loading="lazy">`, "");
+  render("#backstage", photos("backstage"), photoCard, "");
 </script>
 </body>
 </html>

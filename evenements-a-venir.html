@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Évènements à venir — UNIK</title>
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="barre-haute">
+  <nav aria-label="Menu principal" data-stack>
+    <a href="index.html" data-roll>Accueil</a>
+    <a href="evenements-realises.html" data-roll>Évènements réalisés</a>
+    <a href="evenements-a-venir.html" aria-current="page" data-roll>Évènements à venir</a>
+  </nav>
+  <a class="logo" href="index.html" aria-label="UNIK — accueil"><img class="logo-complet" src="assets/logo/logo-unik-blanc.svg" alt=""><img class="logo-mono" src="assets/logo/monogramme-blanc.svg" alt=""></a>
+</header>
+<main class="page">
+<h2>Évènements à venir</h2>
+<div class="grid" id="list"></div>
+</main>
+<footer class="pied"></footer>
+<script src="js/data/creators.js"></script>
+<script src="js/data/events.js"></script>
+<script src="js/main.js"></script>
+<script>
+  render("#list", EVENTS.filter(isUpcoming).sort(byDateAsc), eventCard, "Rien de prévu pour l'instant.");
+</script>
+</body>
+</html>

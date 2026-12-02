@@ -16,21 +16,21 @@ Public : visiteurs, créateurs et mannequins à recruter, partenaires, école.
 Voir `docs/arborescence.md` (v1, en cours de validation). Un seul site, deux zones : Vitrine et « Le projet » (portfolio). Ne pas créer de pages hors de cette liste sans demander.
 Les wireframes et maquettes viennent des designers digitaux : ne pas inventer un design qui les contredit. En attendant, applique la charte ci-dessous.
 
-## Charte graphique (obligatoire)
+## Charte graphique 2027 (obligatoire)
+Source : `UNIK Charte.pdf` (charte 2027). Elle remplace l'ancienne charte.
 Couleurs :
-- Noir `#000000`, blanc `#FFFFFF`, bordeaux `#92172B` (couleur signature).
-- Chrome = texture d'accent (`#B2B2B2` en référence), jamais une couleur de fond principale.
-- Déclinaisons d'opacité 80 / 60 / 40 % du noir et du bordeaux, réservées aux éléments graphiques (fonds, zones secondaires), jamais au logo.
+- Noir `#000000` (le fond, le podium), blanc `#FFFFFF` (le regard), bordeaux `#92172B` (le focus : un seul point fort par visuel).
+- Chrome `#B2B2B2` = une matière (logo, objets, éclats), jamais un fond. Toujours sur noir ou blanc, jamais sur bordeaux.
 Polices (Google Fonts) :
-- Archivo Black : titres, chiffres, mots-clés. Jamais pour un texte long.
-- Poppins : paragraphes, sous-titres, légendes, infos pratiques.
-Logo :
-- Toujours en couleur pleine (noir, blanc ou bordeaux), jamais déformé, jamais d'autre couleur.
-- Version chrome = secondaire, usage ponctuel.
-- Monogramme U pour favicon et petits formats.
-Interdits : chrome sur blanc, chrome sur bordeaux, logo blanc sur chrome, tout contraste faible.
-Matières (chrome, zèbre, cuir, dentelle) : décoratives et ponctuelles (textures, découpes, détails dans un titre). Ne pas en abuser.
-Motif récurrent : découpe diagonale inspirée du K du logo.
+- Anton : titres, accroches, chiffres. Toujours en capitales, interligne 0,9. Jamais pour un texte long.
+- Inter : textes, infos pratiques, légendes. Regular 400 pour le texte, SemiBold 600 pour les sous-titres.
+Logo (fichiers dans `assets/logo/`, tracés officiels, ne pas les redessiner) :
+- Quatre lettres condensées, le point du i est un œil avec une étoile dans la pupille.
+- Toujours en couleur pleine, sur noir, blanc ou bordeaux plein. 120 px de large minimum.
+- Zone de protection autour du logo = hauteur de l'œil.
+- Monogramme (l'œil seul) pour favicon et petits formats, 24 px minimum.
+Interdits : déformer, faire pivoter, couleur hors charte, chrome sur bordeaux, modifier l'œil ou l'étoile, reprendre la découpe diagonale 2026, ajouter des effets, fond chargé peu lisible.
+Éléments : l'œil (signe central), le sceau (stickers, merch), l'étoile (ponctuation, éclat).
 
 ## Règles de travail Git
 - Ne jamais commiter sur `main`. Une branche par tâche (`git switch -c nom-de-la-tache`), tâche courte.

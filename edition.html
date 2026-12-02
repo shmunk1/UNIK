@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Édition — UNIK</title>
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="barre-haute">
+  <nav aria-label="Menu principal" data-stack>
+    <a href="index.html" data-roll>Accueil</a>
+    <a href="evenements-realises.html" aria-current="page" data-roll>Évènements réalisés</a>
+    <a href="evenements-a-venir.html" data-roll>Évènements à venir</a>
+  </nav>
+  <a class="logo" href="index.html" aria-label="UNIK — accueil"><img class="logo-complet" src="assets/logo/logo-unik-blanc.svg" alt=""><img class="logo-mono" src="assets/logo/monogramme-blanc.svg" alt=""></a>
+</header>
+<!-- Page d'une édition : l'année est lue dans l'adresse (edition.html?annee=2026).
+     Une seule page pour toutes les années, remplie à partir des données. -->
+<main class="page">
+<a class="crochet retour" href="evenements-realises.html">[← Évènements réalisés]</a>
+<h2 id="edition-titre">Édition</h2>
+<div class="edition-contenu" id="edition"></div>
+</main>
+<footer class="pied"></footer>
+<script src="js/data/creators.js"></script>
+<script src="js/data/events.js"></script>
+<script src="js/data/photos.js"></script>
+<script src="js/main.js"></script>
+<script>
+  const annee = new URLSearchParams(location.search).get("annee") || "";
+  const photos = PHOTOS.filter((p) => String(p.annee) === annee);
+  const contenu = annee && editionContenu(photos);
+  document.querySelector("#edition-titre").textContent = contenu ? `Édition ${annee}` : "Édition introuvable";
+  document.title = `${contenu ? "Édition " + annee : "Édition introuvable"} — UNIK`;
+  document.querySelector("#edition").innerHTML = contenu || `<p class="empty">Cette édition n'existe pas (encore). <a href="evenements-realises.html">Voir les évènements réalisés</a>.</p>`;
+</script>
+</body>
+</html>
