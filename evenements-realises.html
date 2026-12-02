@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Évènements réalisés — UNIK</title>
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="barre-haute">
+  <nav aria-label="Menu principal" data-stack>
+    <a href="index.html" data-roll>Accueil</a>
+    <a href="evenements-realises.html" aria-current="page" data-roll>Évènements réalisés</a>
+    <a href="evenements-a-venir.html" data-roll>Évènements à venir</a>
+  </nav>
+  <a class="logo" href="index.html" aria-label="UNIK — accueil"><img class="logo-complet" src="assets/logo/logo-unik-blanc.svg" alt=""><img class="logo-mono" src="assets/logo/monogramme-blanc.svg" alt=""></a>
+</header>
+<main class="page">
+<h2>Évènements réalisés</h2>
+<!-- Une carte par année, créée automatiquement à partir des évènements passés et des photos -->
+<div class="editions" id="editions"></div>
+</main>
+<footer class="pied"></footer>
+<script src="js/data/creators.js"></script>
+<script src="js/data/events.js"></script>
+<script src="js/data/photos.js"></script>
+<script src="js/main.js"></script>
+<script>
+  const passes = EVENTS.filter((e) => !isUpcoming(e));
+  const annees = [...new Set([...passes.map((e) => e.date.slice(0, 4)), ...PHOTOS.map((p) => String(p.annee))])].sort().reverse();
+  // Couverture de la carte : la photo « couverture » de l'année, sinon la 1re photo du défilé
+  const deLAnnee = (a, cat) => PHOTOS.find((p) => String(p.annee) === a && p.categorie === cat);
+  const couverture = (a) => deLAnnee(a, "couverture") || deLAnnee(a, "defile");
+  render("#editions", annees, (a) => editionCard(a, couverture(a)), "Pas encore d'évènements réalisés.");
+</script>
+</body>
+</html>

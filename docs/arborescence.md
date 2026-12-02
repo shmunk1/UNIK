@@ -6,7 +6,7 @@ Un seul site, un seul dépôt, deux zones :
 
 ## Vitrine
 1. **Accueil** — accroche, prochain évènement, 3 portes d'entrée : Voir les évènements / Participer / Découvrir le projet
-2. **Évènements** — onglets À venir / Archives
+2. **Évènements** — deux pages : Évènements à venir (`evenements-a-venir.html`) et Évènements réalisés (`evenements-realises.html`)
    - Fiche évènement : photos, vidéos, créateurs présents, lieu, date
 3. **Créateurs**
    - Fiche créateur : bio, créations, évènements auxquels il a participé

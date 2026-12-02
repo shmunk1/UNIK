@@ -1,118 +1,262 @@
-@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap");
 
 :root {
   /* Couleurs de la charte */
   --noir: #000000;
   --blanc: #FFFFFF;
   --bordeaux: #92172B;
-  /* Déclinaisons d'opacité (fonds et zones secondaires uniquement) */
-  --noir-80: rgba(0, 0, 0, .8);
-  --bordeaux-80: rgba(146, 23, 43, .8);
-  --bordeaux-60: rgba(146, 23, 43, .6);
   --bordeaux-40: rgba(146, 23, 43, .4);
-  /* Polices */
-  --font-titre: "Archivo Black", sans-serif;
-  --font-texte: "Poppins", system-ui, sans-serif;
-  /* Rôles */
-  --bg: var(--noir);
-  --fg: var(--blanc);
-  --muted: rgba(255, 255, 255, .8);
-  --accent: var(--bordeaux);
-  --card: var(--bordeaux-40);
-  /* Découpe diagonale inspirée du K du logo */
-  --cut: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%);
+  /* Chrome : une matière (logo, objets, éclats), toujours sur noir ou blanc, jamais sur bordeaux */
+  --chrome: linear-gradient(180deg, #F5F5F5 0%, #8C8C8C 35%, #EBEBEB 50%, #666 70%, #B2B2B2 100%);
+  /* Polices (charte 2027) : Anton pour les titres, Inter pour les textes */
+  --font-titre: "Anton", "Arial Narrow", sans-serif;
+  --font-texte: "Inter", system-ui, sans-serif;
+  /* L'étoile de l'œil, utilisée comme ponctuation */
+  --etoile: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjM4MCAyIDM0IDYwIj48cGF0aCBkPSJNMzk2LjU2LDU5LjQ0bC0uNDQtNi4yMS0uNTItNi43MmMtLjExLTEuNDUtLjI2LTIuODctLjQ1LTQuMy0uMDktLjcyLS4yLTEuMzktLjM2LTIuMDktLjQ5LTIuMTgtMS4zNS0yLjkzLTMuMTUtMy40NC0uNTYtLjE2LTEuMDktLjI5LTEuNjctLjM4bC0zLjg2LS42NSwzLjU0LS41OGMuNjktLjExLDEuMzQtLjI1LDIuMDEtLjQ0LjQ5LS4xNC45Ni0uMzEsMS40MS0uNTguOC0uNDcsMS4yNi0xLjIyLDEuNTYtMi4yMi4yLS42Ni4zMy0xLjMxLjQ1LTIsLjE2LS45OS4yOC0xLjk2LjM5LTIuOTcuMjQtMi4yNC40My00LjQ2LjYtNi43MWwuMjUtMy4zMS4zNi00LjcyYzAtLjA4LDAtLjEzLjA0LS4xNmwuNDgsNi45Ny41Myw2Ljc4Yy4xMSwxLjQ1LjI5LDIuODYuNTEsNC4yOC4xNC45LjM2LDEuOS43MiwyLjY5LjQ5LDEuMDUsMS4yOSwxLjUzLDIuMjQsMS44NS43Mi4yNCwxLjQzLjQyLDIuMTguNTRsMy43OC42NC0zLjg1LjYyLTEuNzUuNGMtMS4xNS4zNC0yLjEyLjgxLTIuNjcsMi4xMmwtLjI3Ljc1Yy0uMTguNjMtLjMyLDEuMjQtLjQyLDEuOS0uMjcsMS43Ny0uNDYsMy41NC0uNjEsNS4zM2wtLjQ0LDUuMTUtLjQyLDUuNTItLjEyLDEuNDktLjA0LjUxcy0uMDIsMC0uMDMtLjA1aC4wMloiLz48L3N2Zz4=");
+  /* Marge des côtés */
+  --pad: clamp(16px, 2.5vw, 36px);
   --ease: cubic-bezier(.2, .8, .2, 1);
 }
 
-/* ---------- Animations ---------- */
 @keyframes monte { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
-@keyframes glisse { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
-@keyframes descend { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
-@keyframes revele { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes bande { from { transform: translateX(110%) skewX(-18deg); } to { transform: translateX(0) skewX(-18deg); } }
-@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 var(--bordeaux-60); } 50% { box-shadow: 0 0 0 10px transparent; } }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--fg); font-family: var(--font-texte); line-height: 1.5; overflow-x: hidden; }
-h1, h2, h3 { font-family: var(--font-titre); font-weight: 400; }
+/* Curseur : l'étoile de la charte, qui suit la souris (curseurEtoile() dans main.js).
+   Même principe que la barre du haut : blanche en mode « différence » (noire sur le blanc,
+   blanche sur le noir), + une copie en « éclaircir » pour rester blanche sur le bordeaux. */
+.avec-etoile, .avec-etoile * { cursor: none !important; }
+.curseur {
+  position: fixed; top: 0; left: 0; z-index: 300; width: 20px; height: 32px; margin: -16px 0 0 -10px;
+  pointer-events: none; background: var(--blanc); mix-blend-mode: difference;
+  -webkit-mask: var(--etoile) center / contain no-repeat; mask: var(--etoile) center / contain no-repeat;
+  transition: scale .25s var(--ease), opacity .2s;
+}
+.curseur.calque { background: rgb(179, 179, 179); mix-blend-mode: color-dodge; }
+.curseur.survol { scale: 1.6; }
+.curseur.cache { opacity: 0; }
+
+/* Barre de défilement : simple, rectangulaire, bordeaux */
+@supports (-moz-appearance: none) { html { scrollbar-color: var(--bordeaux) var(--blanc); } } /* Firefox */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--blanc); }
+::-webkit-scrollbar-thumb { background: var(--bordeaux); border-radius: 0; }
+
+/* Texte non sélectionnable (sauf dans les champs de formulaire) et images non glissables */
+body { -webkit-user-select: none; user-select: none; }
+input, textarea { -webkit-user-select: text; user-select: text; }
+img { -webkit-user-drag: none; }
+body { background: var(--blanc); color: var(--noir); font-family: var(--font-texte); line-height: 1.5; overflow-x: hidden; }
+/* Titres : Anton, toujours en capitales, interligne serré 0,9 */
+h1, h2, h3 { font-family: var(--font-titre); font-weight: 400; text-transform: uppercase; line-height: .9; }
+[hidden] { display: none !important; } /* « caché » reste caché, même si une règle change l'affichage */
 a { color: inherit; text-decoration: none; }
-img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; background: var(--bordeaux-40); }
-:focus-visible { outline: 3px solid var(--blanc); outline-offset: 3px; }
+ul { list-style: none; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
-/* ---------- Header ---------- */
-header {
-  position: sticky; top: 0; z-index: 10;
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 1rem 5vw; background: var(--noir-80); backdrop-filter: blur(10px);
-  border-bottom: 2px solid var(--bordeaux);
-  animation: descend .7s var(--ease) both;
+/* Grain de pellicule sur toute la page (décoratif) */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
-.logo img { width: auto; height: 2.5rem; aspect-ratio: auto; object-fit: contain; background: none; transition: transform .4s var(--ease); }
-.logo:hover img { transform: scale(1.08) rotate(-2deg); }
-nav a { position: relative; margin-left: 1.5rem; color: var(--muted); padding-bottom: .2rem; transition: color .25s; }
-nav a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--bordeaux); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
-nav a:hover, nav a.active { color: var(--blanc); }
-nav a:hover::after, nav a.active::after { transform: scaleX(1); }
 
-/* ---------- Pages ---------- */
-main { padding: 3rem 5vw; max-width: 1200px; margin: 0 auto; }
-
-.hero { position: relative; padding: 6rem 0 4rem; isolation: isolate; }
-.hero::before { /* grande découpe diagonale bordeaux */
-  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; right: -10vw; width: 55%;
-  background: linear-gradient(135deg, var(--bordeaux-80), var(--bordeaux-40));
-  transform: skewX(-18deg); animation: bande 1s var(--ease) .2s both;
+/* Transition entre les pages : un rideau bordeaux avec le logo.
+   Il couvre la page au chargement et ne se lève que quand elle est prête (classe .prete, voir main.js).
+   Au départ (classe .sortie), il remonte pour la couvrir, puis on change de page. */
+@keyframes rideau-part { from { transform: none; } to { transform: translateY(-100%); } }
+/* Même mouvement, mais sous un autre nom : sinon le navigateur croit l'animation déjà finie
+   quand la page met plus de 0,7 s à être prête, et le rideau disparaît d'un coup sans monter. */
+@keyframes rideau-secours { from { transform: none; } to { transform: translateY(-100%); } }
+@keyframes rideau-arrive { from { transform: translateY(100%); } to { transform: none; } }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 200; pointer-events: none;
+  background: var(--bordeaux) url("../assets/logo/logo-unik-blanc.svg") center / 180px no-repeat;
+  will-change: transform; /* préparé à l'avance par le navigateur : pas de saccade au démarrage */
+  /* sécurité : si le JS ne répond pas, le rideau se lève quand même après 3 s */
+  animation: rideau-secours .7s var(--ease) 3s both;
 }
-.hero h1 { font-size: clamp(3rem, 12vw, 8rem); line-height: .95; margin-bottom: 1rem; text-transform: uppercase; animation: revele .9s var(--ease) .3s both; }
-.hero p { color: var(--muted); max-width: 40ch; font-size: 1.1rem; animation: monte .8s var(--ease) .7s both; }
+body.prete::before { animation: rideau-part .7s var(--ease) both; }
+body.sortie::before { animation: rideau-arrive .5s var(--ease) both; }
+/* Les animations du haut de page attendent que le rideau se lève */
+body:not(.prete) .hero-video { animation-play-state: paused; }
 
-h2 { position: relative; margin: 3.5rem 0 1.5rem; font-size: 1.8rem; padding-left: 1rem; animation: glisse .7s var(--ease) both; }
-h2::before { content: ""; position: absolute; left: 0; top: .15em; bottom: .15em; width: 5px; background: var(--bordeaux); transform: skewX(-18deg); }
+/* Texte réservé aux lecteurs d'écran */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* ---------- Cartes ---------- */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
-.card {
-  position: relative; background: var(--card); overflow: hidden; clip-path: var(--cut);
-  transition: transform .4s var(--ease), background .4s;
-  animation: monte .8s var(--ease) both;
+/* L'étoile en ponctuation (devant la page en cours dans le menu, par exemple) */
+.etoile::before, .barre-haute nav a[aria-current="page"]::before {
+  content: ""; display: inline-block; width: .55em; height: 1em; margin-right: .45em; vertical-align: -.12em;
+  background: currentColor; -webkit-mask: var(--etoile) center / contain no-repeat; mask: var(--etoile) center / contain no-repeat;
 }
-.card:nth-child(2) { animation-delay: .12s; }
-.card:nth-child(3) { animation-delay: .24s; }
-.card:nth-child(4) { animation-delay: .36s; }
-.card:nth-child(n+5) { animation-delay: .48s; }
-.card img { transition: transform .8s var(--ease), filter .4s; filter: grayscale(.6); }
-.card:hover { transform: translateY(-8px); background: var(--bordeaux-80); }
-.card:hover img { transform: scale(1.1); filter: grayscale(0); }
-.card-body { padding: 1rem 1.2rem 1.6rem; }
-.card h3 { margin: .5rem 0; transition: transform .35s var(--ease); }
-.card:hover h3 { transform: translateX(6px); }
-.tag { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--blanc); border-left: 3px solid var(--bordeaux); padding-left: .5rem; transition: border-color .3s, letter-spacing .3s; }
-.card:hover .tag { border-color: var(--blanc); letter-spacing: .18em; }
-.meta { color: var(--muted); font-size: .85rem; margin: .3rem 0; }
-.empty { color: var(--muted); animation: monte .6s var(--ease) both; }
 
-/* ---------- Onglets ---------- */
-.tabs { display: flex; gap: 1rem; margin-bottom: 2rem; animation: monte .7s var(--ease) .1s both; }
-.tabs button {
-  position: relative; overflow: hidden; background: none; border: 2px solid var(--bordeaux); color: var(--blanc);
-  padding: .6rem 1.4rem; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 600;
-  transition: transform .25s var(--ease), background .3s;
+/* Étiquettes entre crochets : [01 // Programme] */
+.crochet { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+
+/* Ligne d'infos (étiquette … date) */
+.meta-ligne { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; padding-bottom: 12px; border-bottom: 1px solid currentColor; }
+
+/* Lettres qui roulent au survol */
+.roll { display: inline-flex; overflow: hidden; line-height: 1.6; vertical-align: bottom; }
+.roll span { display: inline-block; text-shadow: 0 1.6em currentColor; transition: transform .45s var(--ease) calc(var(--i) * 18ms); }
+a:hover .roll span, a:focus-visible .roll span, a.survol .roll span { transform: translateY(-1.6em); }
+
+/* ---------- Barre haute ---------- */
+/* En haut de page les liens sont empilés ; au défilement ils se rangent sur une ligne
+   (positions calculées par headerScroll() dans main.js : --x, --y, --i). */
+:root { --h-haut: 100px; --ease-nav: cubic-bezier(.22, 1, .36, 1); }
+.barre-haute {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: var(--h-haut);
+  /* Texte blanc en mode « différence » : il prend la couleur inverse de ce qui passe dessous
+     (noir sur le blanc, blanc sur le texte noir), comme sur vploss.com */
+  color: var(--blanc); mix-blend-mode: difference;
+  pointer-events: none; /* la barre flotte : seuls les liens sont cliquables */
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px;
+  padding: 0 var(--pad);
+  font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  transition: height .5s var(--ease-nav);
 }
-.tabs button:hover { transform: scale(1.06); background: var(--bordeaux-60); }
-.tabs button:active { transform: scale(.96); }
-.tabs button.active { background: var(--bordeaux); animation: pulse 2s infinite; }
+.barre-haute a { pointer-events: auto; }
+/* Sur le bordeaux, l'inversion seule donnerait du turquoise (hors charte).
+   Une copie de la barre, en mode « éclaircir » (color-dodge), repasse ce turquoise en blanc
+   sans toucher au noir. Résultat : blanc sur bordeaux et sur noir, noir sur blanc. */
+.barre-haute.calque { color: rgb(179, 179, 179); mix-blend-mode: color-dodge; }
+.calque a { pointer-events: none; }
+.calque .logo img { filter: brightness(.7); }
+[data-stack] { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+/* Logo officiel : 120 px de large minimum (charte). Une fois la barre réduite, le monogramme (l'œil seul) prend le relais. */
+/* Les deux images sont superposées dans la même case. Le bord de la page blanche sert de limite :
+   au-dessus (sur la vidéo) on voit le logo complet, en dessous (sur la page) on voit l'œil.
+   La découpe est calculée au défilement par decoupeLogo() dans main.js. */
+.logo { display: grid; place-items: center; }
+.logo img { grid-area: 1 / 1; display: block; width: auto; }
+.logo .logo-complet { width: 120px; }
+.logo .logo-mono { height: 28px; clip-path: inset(100% 0 0 0); /* caché tant que le JS n'a pas calculé */ }
 
-/* ---------- Footer ---------- */
-footer { text-align: center; padding: 2rem; color: var(--muted); border-top: 2px solid var(--bordeaux); font-size: .85rem; }
+/* ---------- Hero : la vidéo en plein écran ---------- */
+.hero { position: relative; height: 100svh; min-height: 480px; display: flex; flex-direction: column; justify-content: flex-end; padding: var(--pad); overflow: hidden; background: var(--noir); color: var(--blanc); }
+.hero-video { position: absolute; inset: 0; animation: monte 1s var(--ease) .15s both; }
+.hero-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Voile sombre en haut et en bas : le menu et les légendes restent lisibles sur la vidéo */
+.hero-video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.6), transparent 25%, transparent 75%, rgba(0,0,0,.6)); }
+.hero-bas { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
 
-/* Apparition au défilement (navigateurs compatibles), sinon animation au chargement */
+/* ---------- Accroche ---------- */
+.accroche { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 120px var(--pad); }
+.accroche h2 { font-size: clamp(40px, 7vw, 110px); max-width: 16ch; }
+.accroche > p:not(.crochet) { max-width: 52ch; }
+/* Les photos de l'accroche, côte à côte */
+.accroche-photo { display: flex; gap: 16px; }
+.accroche-photo img { flex: 1; min-width: 0; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 15%; display: block; background: var(--noir); }
+
+/* Apparition mot par mot de la phrase d'accroche (revealWords dans main.js) */
+.mot { display: inline-block; opacity: .1; transform: translateY(.25em); transition: opacity .6s var(--ease) calc(var(--i) * 45ms), transform .6s var(--ease) calc(var(--i) * 45ms); }
+.visible .mot { opacity: 1; transform: none; }
+
+/* ---------- Programme ---------- */
+.programme { background: var(--noir); color: var(--blanc); padding: 120px var(--pad); display: flex; flex-direction: column; gap: 40px; }
+.titre-chrome {
+  font-size: calc((100vw - 2 * var(--pad)) * .207); letter-spacing: 0;
+  background: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.blocs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-left: 1px solid currentColor; }
+.bloc { padding: 20px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; display: flex; flex-direction: column; gap: 12px; transition: background .3s, color .3s; }
+.bloc h3 { font-size: clamp(30px, 3vw, 44px); }
+.bloc ul { font-size: 14px; }
+.bloc:hover { background: var(--blanc); color: var(--noir); }
+
+/* ---------- Galerie photos ---------- */
+.galerie { padding: 120px var(--pad) 40px; display: flex; flex-direction: column; gap: 32px; }
+.galerie h2 { font-size: clamp(64px, 14vw, 220px); padding-top: .12em; } /* place pour les accents (É) */
+/* Dans une page déjà encadrée (évènements) : pas de marges en double sur les côtés */
+.page .galerie { padding: 96px 0 0; }
+/* Grille : la 1re photo est grande, les autres petites (comme la maquette V2) */
+.grille-photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.photo { position: relative; overflow: hidden; aspect-ratio: 2 / 3; background: var(--noir); }
+.photo:first-child { grid-column: span 2; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.backstage .photo:first-child { grid-column: auto; grid-row: auto; }
+.backstage .photo { aspect-ratio: 3 / 4; }
+
+/* ---------- Cartes par année (page Évènements réalisés) ---------- */
+.editions { display: flex; flex-direction: column; gap: 24px; }
+.edition { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--noir); color: var(--blanc); }
+.edition img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+/* Voile sombre en bas pour que l'année reste lisible sur la photo */
+.edition::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(0,0,0,.65)); }
+.edition-annee { position: absolute; left: 20px; bottom: 12px; z-index: 1; font-family: var(--font-titre); font-size: clamp(72px, 16vw, 240px); line-height: .9; }
+.edition-action { position: absolute; right: 20px; bottom: 24px; z-index: 1; }
+/* Page d'une édition */
+.retour { display: inline-block; margin-bottom: 8px; }
+.edition-contenu { display: flex; flex-direction: column; gap: 64px; padding: 24px 0; }
+.edition-bloc { display: flex; flex-direction: column; gap: 24px; }
+.grille-photos.coulisses .photo:first-child { grid-column: auto; grid-row: auto; }
+.grille-photos.coulisses .photo { aspect-ratio: 3 / 4; }
+
+/* ---------- Pied de page (fond noir, logo blanc) ---------- */
+.pied { background: var(--noir); color: var(--blanc); padding: 96px var(--pad) var(--pad); overflow: hidden; }
+.pied-haut { display: grid; gap: 56px; padding-bottom: 64px; }
+.pied-colonnes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 24px; }
+.pied-colonnes > * { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font-size: 15px; }
+.pied-colonnes .crochet { margin-bottom: 8px; opacity: .7; }
+/* Logo officiel en blanc sur noir plein (120 px de large minimum, charte) */
+.pied-logo { display: block; --l: clamp(180px, 30vw, 440px); width: var(--l); height: auto; }
+.pied-bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; padding-top: 16px; border-top: 1px solid currentColor; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.pied-bas p { display: flex; flex-wrap: wrap; gap: 20px; }
+
+/* ---------- Grand écran ---------- */
+@media (min-width: 900px) {
+  .barre-haute { grid-template-columns: 1fr auto 1fr; }
+
+  /* Menu : empilé -> sur une ligne au défilement. Au retour, l'ordre s'inverse
+     (d'abord vertical, puis horizontal), comme sur vploss.com */
+  [data-stack] > * {
+    translate: 0 0; transform: none;
+    transition: translate .5s var(--ease-nav) .48s, transform .45s var(--ease-nav);
+  }
+  .scrolled [data-stack] > * {
+    translate: var(--x) 0; transform: translateY(var(--y));
+    transition: translate calc(.5s + var(--i) * 50ms) var(--ease-nav) calc(var(--i) * 40ms), transform .48s var(--ease-nav) .72s;
+  }
+  /* Texte à gauche ; à droite, la photo fait exactement la hauteur du texte
+     (du haut de l'étiquette au bas du paragraphe), en gardant ses proportions */
+  .accroche { position: relative; grid-template-columns: 3fr 2fr; column-gap: 48px; }
+  .accroche > :not(.accroche-photo) { grid-column: 1; }
+  /* Décalées un peu vers la gauche (même retrait que les colonnes du pied de page) */
+  .accroche-photo { position: absolute; top: 120px; bottom: 120px; right: calc(var(--pad) + clamp(40px, 7vw, 120px)); width: calc((100% - 2 * var(--pad) - 48px) * 2 / 5); gap: 24px; }
+  .accroche-photo img { height: 100%; aspect-ratio: auto; }
+  .accroche h2 { font-size: clamp(40px, 5.6vw, 96px); }
+    .pied-haut { grid-template-columns: 1fr 2fr; }
+  /* Colonnes calées à droite, même espace entre elles */
+  .pied-colonnes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 40px clamp(40px, 5vw, 96px); padding-right: var(--retrait-pied); }
+  /* Même écart à gauche pour le logo. La vidéo a une bande noire d'environ 7,4 % de sa largeur
+     avant le logo : on la retire du décalage pour que l'écart soit égal à l'œil. */
+  .pied { --retrait-pied: clamp(40px, 7vw, 120px); }
+  .pied-logo { margin-left: calc(var(--retrait-pied) - var(--l) * .074); }
+  .grille-photos { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .edition { aspect-ratio: 3 / 1; }
+  .photo:first-child { grid-column: span 2; grid-row: span 2; }
+}
+
+/* Apparition au défilement (navigateurs compatibles) */
 @supports (animation-timeline: view()) {
-  h2, .card { animation: monte linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; animation-delay: 0s; }
+  .accroche > :not(h2), .bloc { animation: monte linear both; animation-timeline: view(); animation-range: entry 0% entry 50%; }
 }
+
+/* ---------- Pages pas encore refaites (évènements, créateurs) ---------- */
+main.page { padding: calc(var(--h-haut) + 48px) var(--pad) 80px; max-width: 1400px; margin: 0 auto; }
+/* Titre de page sur une seule ligne, taille adaptée à l'écran */
+main.page > h2 { font-size: clamp(28px, 7.5vw, 110px); white-space: nowrap; padding-top: .12em; margin-bottom: 32px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+.card { border: 1px solid currentColor; }
+.card img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; background: var(--bordeaux); }
+.card-body { padding: 1rem; }
+.card h3 { margin: .5rem 0; }
+.tag { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.meta, .empty { font-size: .85rem; }
 
 /* Respect des personnes sensibles aux animations */
 @media (prefers-reduced-motion: reduce) {
+  body::before { display: none; } /* pas de rideau */
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
